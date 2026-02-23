@@ -1,0 +1,69 @@
+openapi: 3.0.0
+info:
+  title: Onboarding Api
+  version: 1.0.0
+  description: managing Employee Onboarding apis
+paths:
+  /employees:
+    get:
+      tags:
+        - Onboarding
+      operationId: getAll
+      summary: get all Employeee details
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OnboardingDTO'
+    post:
+      tags:
+        - Onboarding
+      operationId: add
+      summary: add the employee details
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OnboardingDTO'
+      responses:
+        '201':
+          description: employee created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OnboardingDTO'
+
+
+
+
+components:
+  schemas:
+    OnboardingDTO:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        phoneNo:
+          type: string
+        email:
+          type: string
+          format: email
+        dateOfBirth:
+          type: string
+          format: date
+        gender:
+          type: string
+        designation:
+          type: string
+        salary:
+          type: number
+
+
+
